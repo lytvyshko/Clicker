@@ -277,7 +277,7 @@ async function main() {
 
         await pauseAwareSleep(interval);
 
-        if (isNeboActive) {
+        if (isNeboOrPodzemActive) {
             await pauseAwareSleep(300);
         }
 
