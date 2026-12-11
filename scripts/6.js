@@ -170,7 +170,8 @@ async function hasTargetColor(region) {
 
 async function main() {
     const terminal = readline.createInterface({ input, output });
-    let isNeboActive = false;
+    let isNeboOrPodzemActive = false;
+    let isFailAfter5 = false;
     const neboCoords = {x: 1638, y: 301};
 
     await terminal.question(
@@ -204,16 +205,31 @@ async function main() {
     const pauseHotkeyTimer = startPauseHotkey();
 
     while (success <= 6) {
-        if (success === 0 && isNeboActive) {
+        if (success === 0 && isNeboOrPodzemActive) {
             backgroundLeftClick(targetWindow, 1718, 682);
-            isNeboActive = false;
+            isNeboOrPodzemActive = false;
             await pauseAwareSleep(1200);
         }
 
         if (success === 3) {
             backgroundRightClick(targetWindow, neboCoords.x, neboCoords.y);
-            isNeboActive = true;
+            isNeboOrPodzemActive = true;
             await pauseAwareSleep(1200);
+        }
+
+        if (isFailAfter5) {
+            backgroundLeftClick(targetWindow, 1718, 682);
+            await pauseAwareSleep(2000);
+            backgroundRightClick(targetWindow, neboCoords.x, neboCoords.y);
+            await pauseAwareSleep(2000);
+            isFailAfter5 = false;
+        }
+
+        if (success === 5) {
+            backgroundLeftClick(targetWindow, 1718, 682);
+            await pauseAwareSleep(2000);
+            backgroundRightClick(targetWindow, podzemCoords.x, podzemCoords.y);
+            await pauseAwareSleep(2000);
         }
 
         if (success === 6) {
@@ -223,7 +239,7 @@ async function main() {
             success = 0;
             await pauseAwareSleep(1000);
             backgroundLeftClick(targetWindow, 1718, 682);
-            isNeboActive = false;
+            isNeboOrPodzemActive = false;
 
             if (ready === total) {
                 console.log("Успіх, всі шмотки заточені!");
@@ -269,7 +285,12 @@ async function main() {
         if (colorFound) {
             success++
         } else {
-            success = 0
+            if (success === 5) {
+                success = 4;
+                isFailAfter5 = true;
+            } else {
+                success = 0
+            }
         }
     }
 

@@ -171,6 +171,7 @@ async function hasTargetColor(region) {
 async function main() {
     const terminal = readline.createInterface({ input, output });
     let isNeboOrPodzemActive = false;
+    let isFailAfter5 = false;
     let isFailAfter6 = false;
     let isFailAfter7 = false;
     let isFailAfter8 = false;
@@ -219,19 +220,23 @@ async function main() {
             await pauseAwareSleep(1500);
         }
 
-        if (isFailAfter6) {
+        if (isFailAfter5) {
             backgroundLeftClick(targetWindow, 1718, 682);
             await pauseAwareSleep(2000);
             backgroundRightClick(targetWindow, neboCoords.x, neboCoords.y);
             await pauseAwareSleep(2000);
-            isFailAfter6 = false;
+            isFailAfter5 = false;
         }
 
-        if (success === 6 && !isFailAfter7) {
+        if (success === 5 && !isFailAfter6) {
             backgroundLeftClick(targetWindow, 1718, 682);
             await pauseAwareSleep(2000);
             backgroundRightClick(targetWindow, podzemCoords.x, podzemCoords.y);
             await pauseAwareSleep(2000);
+        }
+
+        if (isFailAfter6) {
+            isFailAfter6 = false;
         }
 
         if (isFailAfter7) {
@@ -294,7 +299,12 @@ async function main() {
         if (colorFound) {
             success++
         } else {
-            if (success === 6 || success === 7 || success === 8) {
+            if (success === 5 || success === 6 || success === 7 || success === 8) {
+                if (success === 5) {
+                    success = 4;
+                    isFailAfter5 = true;
+                }
+
                 if (success === 6) {
                     success = 5;
                     isFailAfter6 = true;
