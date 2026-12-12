@@ -173,6 +173,7 @@ async function main() {
     let isNeboOrPodzemActive = false;
     let isFailAfter5 = false;
     const neboCoords = {x: 1638, y: 301};
+    const podzemCoords = {x: 1671, y: 302};
 
     await terminal.question(
         "Наведіть курсор на потрібне місце в грі й натисніть Enter..."
